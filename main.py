@@ -21,8 +21,11 @@ import os
 import sys
 from bisect import bisect_right
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+# The harness mounts the test's directory at /input and the answers
+# directory at /output and also names both in the environment; the
+# environment wins when present, the mount paths are the fallback.
+INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 # Above this many DP cells a meet-in-the-middle split (only used when the
 # case has at most 30 usable items) is cheaper than either DP.
